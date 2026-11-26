@@ -417,7 +417,7 @@ export default function TelaAgendamentos() {
 
             {(cargo === "root" || cargo === "Administracao") && (
               <button
-                className="inline-flex h-10 items-center justify-center gap-1.5 bg-[#2563EA] hover:bg-[#1E40AF] text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
+                className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-1.5 bg-[#2563EA] hover:bg-[#1E40AF] text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
                 onClick={adicionarDados}
               >
                 <img src={calendarWhiteIcon} alt="" className="h-[18px] w-[18px] shrink-0 translate-y-px" />

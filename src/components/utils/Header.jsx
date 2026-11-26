@@ -189,16 +189,16 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="flex w-full items-center justify-between rounded-lg px-3 py-2 font-semibold text-white hover:bg-[#EA580C]"
+          className="flex w-full items-center justify-start gap-3 rounded-lg px-3 py-2 font-semibold text-white hover:bg-[#EA580C]"
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
         >
-          <span>Menu</span>
           <span className="flex flex-col gap-1" aria-hidden="true">
             <span className="h-0.5 w-5 bg-white" />
             <span className="h-0.5 w-5 bg-white" />
             <span className="h-0.5 w-5 bg-white" />
           </span>
+          <span>Menu</span>
         </button>
         <div
           id="main-navigation"
