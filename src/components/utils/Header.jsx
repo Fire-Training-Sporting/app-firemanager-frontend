@@ -170,12 +170,12 @@ export default function Header() {
             Fire Manager
           </span>
         </Link>
-        <div className="flex items-center gap-2 sm:gap-3 text-white text-sm sm:text-base">
-          <span className="max-w-[150px] truncate sm:max-w-none">Olá, {usuario?.nome ?? "usuário"}</span>
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 text-sm text-white sm:flex-none sm:justify-end sm:gap-3 sm:text-base">
+          <span className="min-w-0 truncate">Olá, {usuario?.nome ?? "usuário"}</span>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-medium transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-medium transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
             aria-label="Fazer logout"
             title="Fazer logout"
           >

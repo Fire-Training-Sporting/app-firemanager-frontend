@@ -10,7 +10,6 @@ export default function ServicoLista({
       key: 'nome',
       label: 'Serviço',
       className: 'text-left',
-      style: { width: '80%' },
     },
 
     {
@@ -18,7 +17,8 @@ export default function ServicoLista({
       label: 'Ativo',
       className: 'text-center',
       tdClassName: 'text-center',
-      style: { width: '20%' },
+      // Largura fixa: em porcentagem a coluna fica estreita demais no celular e espreme o botão.
+      style: { width: '6.5rem' },
 
       render: (servico) => (
         <div className="flex justify-center">
@@ -27,7 +27,7 @@ export default function ServicoLista({
             disabled={!canToggleStatus}
             onClick={() => onToggleStatus(servico)}
             className={`
-              relative w-14 h-8 rounded-full transition-all duration-300
+              relative h-8 w-14 shrink-0 rounded-full transition-all duration-300
               ${
                 servico.ativo
                   ? 'bg-green-500'
