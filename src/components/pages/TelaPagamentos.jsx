@@ -58,8 +58,8 @@ function HistoricoAulasTable({ aulas, loading, currentPage, totalPages, totalIte
                         <AgendamentosTh>ID</AgendamentosTh>
                         <AgendamentosTh>Aluno</AgendamentosTh>
                         <AgendamentosTh>Data</AgendamentosTh>
-                        <AgendamentosTh>Hora Início</AgendamentosTh>
-                        <AgendamentosTh>Hora Fim</AgendamentosTh>
+                        <AgendamentosTh>Início</AgendamentosTh>
+                        <AgendamentosTh>Fim</AgendamentosTh>
                         <AgendamentosTh>Condomínio</AgendamentosTh>
                         <AgendamentosTh>Professor</AgendamentosTh>
                         <AgendamentosTh>Rebatedor</AgendamentosTh>

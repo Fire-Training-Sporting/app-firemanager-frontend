@@ -274,13 +274,13 @@ export default function ModalAgendamentoDetalhes({
             />
 
             <InfoCard
-              title="Hora início"
+              title="Início"
               value={formatTimeValue(agendamento.horaInicio)}
               fieldName="horaInicio"
             />
 
             <InfoCard
-              title="Hora fim"
+              title="Fim"
               value={formatTimeValue(agendamento.horaFim)}
               fieldName="horaFim"
             />
