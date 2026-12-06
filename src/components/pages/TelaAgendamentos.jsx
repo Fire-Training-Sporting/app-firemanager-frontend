@@ -362,10 +362,10 @@ export default function TelaAgendamentos() {
 
           {/* BOTTOM CONTAINER - Abas + Botão Agendar */}
           <div className="bottom-container flex flex-col sm:flex-row gap-3 mb-4 items-start sm:items-center justify-between">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               <button
                 onClick={() => mudarPeriodo("hoje")}
-                className={`inline-flex h-10 items-center px-4 rounded-md font-medium text-sm transition ${
+                className={`inline-flex h-10 grow items-center justify-center px-4 rounded-md font-medium text-sm transition sm:grow-0 ${
                   periodoSelecionado === "hoje"
                     ? "bg-[#F8821E] text-white"
                     : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
@@ -375,7 +375,7 @@ export default function TelaAgendamentos() {
               </button>
               <button
                 onClick={() => mudarPeriodo("amanha")}
-                className={`inline-flex h-10 items-center px-4 rounded-md font-medium text-sm transition ${
+                className={`inline-flex h-10 grow items-center justify-center px-4 rounded-md font-medium text-sm transition sm:grow-0 ${
                   periodoSelecionado === "amanha"
                     ? "bg-[#F8821E] text-white"
                     : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
@@ -385,7 +385,7 @@ export default function TelaAgendamentos() {
               </button>
               <button
                 onClick={() => mudarPeriodo("proximos7dias")}
-                className={`inline-flex h-10 items-center px-4 rounded-md font-medium text-sm transition ${
+                className={`inline-flex h-10 grow items-center justify-center px-4 rounded-md font-medium text-sm transition sm:grow-0 ${
                   periodoSelecionado === "proximos7dias"
                     ? "bg-[#F8821E] text-white"
                     : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
@@ -395,7 +395,7 @@ export default function TelaAgendamentos() {
               </button>
               <button
                 onClick={() => mudarPeriodo("proximos30dias")}
-                className={`inline-flex h-10 items-center px-4 rounded-md font-medium text-sm transition ${
+                className={`inline-flex h-10 grow items-center justify-center px-4 rounded-md font-medium text-sm transition sm:grow-0 ${
                   periodoSelecionado === "proximos30dias"
                     ? "bg-[#F8821E] text-white"
                     : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
@@ -405,7 +405,7 @@ export default function TelaAgendamentos() {
               </button>
               <button
                 onClick={() => mudarPeriodo("todos")}
-                className={`inline-flex h-10 items-center px-4 rounded-md font-medium text-sm transition ${
+                className={`inline-flex h-10 grow items-center justify-center px-4 rounded-md font-medium text-sm transition sm:grow-0 ${
                   periodoSelecionado === "todos"
                     ? "bg-[#F8821E] text-white"
                     : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
@@ -417,7 +417,7 @@ export default function TelaAgendamentos() {
 
             {(cargo === "root" || cargo === "Administracao") && (
               <button
-                className="inline-flex h-10 items-center justify-center gap-1.5 bg-[#2563EA] hover:bg-[#1E40AF] text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
+                className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-1.5 bg-[#2563EA] hover:bg-[#1E40AF] text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
                 onClick={adicionarDados}
               >
                 <img src={calendarWhiteIcon} alt="" className="h-[18px] w-[18px] shrink-0 translate-y-px" />
@@ -490,8 +490,8 @@ export default function TelaAgendamentos() {
           { label: "ID", value: agendamentoParaConfirmar.id },
           { label: "Aluno", value: formatarValor(agendamentoParaConfirmar.aluno) },
           { label: "Data", value: formatarValor(agendamentoParaConfirmar.data) },
-          { label: "Hora início", value: formatarValor(agendamentoParaConfirmar.horaInicio) },
-          { label: "Hora fim", value: formatarValor(agendamentoParaConfirmar.horaFim) },
+          { label: "Início", value: formatarValor(agendamentoParaConfirmar.horaInicio) },
+          { label: "Fim", value: formatarValor(agendamentoParaConfirmar.horaFim) },
           { label: "Condomínio", value: formatarValor(agendamentoParaConfirmar.condominio) },
           { label: "Professor", value: formatarValor(agendamentoParaConfirmar.professor) },
           { label: "Status atual", value: formatarValor(agendamentoParaConfirmar.status) },
@@ -511,8 +511,8 @@ export default function TelaAgendamentos() {
           { label: "ID", value: agendamentoParaCancelar.id },
           { label: "Aluno", value: formatarValor(agendamentoParaCancelar.aluno) },
           { label: "Data", value: formatarValor(agendamentoParaCancelar.data) },
-          { label: "Hora início", value: formatarValor(agendamentoParaCancelar.horaInicio) },
-          { label: "Hora fim", value: formatarValor(agendamentoParaCancelar.horaFim) },
+          { label: "Início", value: formatarValor(agendamentoParaCancelar.horaInicio) },
+          { label: "Fim", value: formatarValor(agendamentoParaCancelar.horaFim) },
           { label: "Condomínio", value: formatarValor(agendamentoParaCancelar.condominio) },
           { label: "Professor", value: formatarValor(agendamentoParaCancelar.professor) },
           { label: "Rebatedor", value: formatarValor(agendamentoParaCancelar.rebatedor) },
@@ -554,7 +554,7 @@ export default function TelaAgendamentos() {
           { label: "ID", value: agendamentoParaFinalizar.id },
           { label: "Aluno", value: formatarValor(agendamentoParaFinalizar.alunos?.length ? agendamentoParaFinalizar.alunos : agendamentoParaFinalizar.aluno) },
           { label: "Data", value: formatarValor(agendamentoParaFinalizar.data) },
-          { label: "Hora fim", value: formatarValor(agendamentoParaFinalizar.horaFim) },
+          { label: "Fim", value: formatarValor(agendamentoParaFinalizar.horaFim) },
           { label: "Status atual", value: formatarValor(agendamentoParaFinalizar.status) },
         ] : []}
         confirmLabel="Sim, finalizar"

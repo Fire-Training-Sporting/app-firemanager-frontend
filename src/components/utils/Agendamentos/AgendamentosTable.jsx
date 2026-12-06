@@ -25,8 +25,8 @@ export function AgendamentosTable({
               <AgendamentosTh>ID</AgendamentosTh>
               <AgendamentosTh>Aluno</AgendamentosTh>
               <AgendamentosTh>Data</AgendamentosTh>
-              <AgendamentosTh>Hora Início</AgendamentosTh>
-              <AgendamentosTh>Hora Fim</AgendamentosTh>
+              <AgendamentosTh>Início</AgendamentosTh>
+              <AgendamentosTh>Fim</AgendamentosTh>
               <AgendamentosTh>Condomínio</AgendamentosTh>
               <AgendamentosTh>Professor</AgendamentosTh>
               <AgendamentosTh>Rebatedor</AgendamentosTh>
