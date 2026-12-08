@@ -12,10 +12,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
           cache: 'npm'
@@ -42,11 +42,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
+          REVIEWERS: gabrielramossptech Gabriel-Pietro01 Luand-Assis Thaisgms thalitalourenco Vitor-Gomesz
         run: |
-          if [ -n "$(gh pr list -R "$REPO" --head "$BRANCH" --base develop --state open --json number -q '.[].number')" ]; then
-            echo "PR ja aberto para $BRANCH"
-            exit 0
+          PR=$(gh pr list -R "$REPO" --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
+          if [ -z "$PR" ]; then
+            gh pr create -R "$REPO" --base develop --head "$BRANCH" \
+              --title "Merge $BRANCH into develop" \
+              --body "PR criado automaticamente depois do build passar na branch $BRANCH."
+            PR=$(gh pr list -R "$REPO" --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
+          else
+            echo "PR #$PR ja aberto para $BRANCH"
           fi
-          gh pr create -R "$REPO" --base develop --head "$BRANCH" \
-            --title "Merge $BRANCH into develop" \
-            --body "PR criado automaticamente depois do build passar na branch $BRANCH."
+
+          # Adiciona cada reviewer separadamente: um login invalido ou o proprio autor
+          # gera so um aviso e nao derruba a esteira.
+          for user in $REVIEWERS; do
+            gh pr edit "$PR" -R "$REPO" --add-reviewer "$user" || echo "::warning::Nao foi possivel adicionar $user como reviewer"
+          done

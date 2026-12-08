@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logoFire from "../../assets/logo2.png";
+import fireIcon from "../../assets/fireIcon.png";
 import emailIcon from "../../assets/email.png";
 import lockIcon from "../../assets/lock.png";
 import loginIcon from "../../assets/login.png";
@@ -65,11 +66,17 @@ export function TelaLogin() {
                     />
                 </aside>
 
-                <section className="flex items-center justify-center bg-[#ec7200] px-9 py-12 md:px-10 md:py-14">
+                <section className="flex items-center justify-center bg-[#ec7200] px-[2.5%] py-12 md:px-10 md:py-14">
                     <form
                         onSubmit={handleLogin}
                         className="w-full max-w-125 rounded-2xl bg-[#242525] p-8 shadow-[0_16px_35px_rgba(0,0,0,0.16)] md:p-10"
                     >
+                        {/* No desktop o logo já aparece na coluna branca; no celular ela some, então mostra a marca aqui. */}
+                        <div className="mb-6 flex items-center gap-3 md:hidden">
+                            <img src={fireIcon} alt="" className="h-16 w-16 shrink-0 object-contain" />
+                            <span className="text-2xl font-semibold tracking-wide text-white">Fire Manager</span>
+                        </div>
+
                         <h1 className="mb-6 text-[clamp(2rem,2.8vw,3rem)] leading-[1.08] font-extrabold text-white">
                             Olá,
                             <br />
@@ -86,9 +93,9 @@ export function TelaLogin() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             containerClassName="mb-0"
-                            labelClassName="my-2 block text-[clamp(1rem,1.2vw,1.2rem)] font-medium text-white"
-                            leftIcon={<img src={emailIcon} alt="" className="h-5 w-5 object-contain" />}
-                            inputClassName="w-full rounded-[9px] border-0 bg-[#e6e7ed] py-[0.88rem] pl-11 pr-4 text-base text-[#1f1f1f] outline-none focus:ring-3 focus:ring-white/25"
+                            labelClassName="my-2 block text-[clamp(1.15rem,1.4vw,1.35rem)] font-medium text-white"
+                            leftIcon={<img src={emailIcon} alt="" className="h-6 w-6 object-contain" />}
+                            inputClassName="w-full rounded-[9px] border-0 bg-[#e6e7ed] py-4 pl-12 pr-4 text-lg text-[#1f1f1f] outline-none focus:ring-3 focus:ring-white/25"
                         />
 
                         <InputComponent
@@ -101,20 +108,20 @@ export function TelaLogin() {
                             value={senha}
                             onChange={(e) => setSenha(e.target.value)}
                             containerClassName="mb-0"
-                            labelClassName="mb-[0.55rem] mt-[0.65rem] block text-[clamp(1rem,1.2vw,1.2rem)] font-medium text-white"
-                            leftIcon={<img src={lockIcon} alt="" className="h-5 w-5 object-contain" />}
+                            labelClassName="mb-[0.55rem] mt-[0.65rem] block text-[clamp(1.15rem,1.4vw,1.35rem)] font-medium text-white"
+                            leftIcon={<img src={lockIcon} alt="" className="h-6 w-6 object-contain" />}
                             rightIcon={
                                 <img
                                     src={showPassword ? visibilityOffIcon : visibilityIcon}
                                     alt=""
-                                    className="h-5 w-5 object-contain"
+                                    className="h-6 w-6 object-contain"
                                 />
                             }
                             rightAction={() => setShowPassword((prev) => !prev)}
-                            inputClassName="w-full rounded-[9px] border-0 bg-[#e6e7ed] py-[0.88rem] pl-11 pr-12 text-base text-[#1f1f1f] outline-none focus:ring-3 focus:ring-white/25"
+                            inputClassName="w-full rounded-[9px] border-0 bg-[#e6e7ed] py-4 pl-12 pr-14 text-lg text-[#1f1f1f] outline-none focus:ring-3 focus:ring-white/25"
                         />
 
-                        <div className="mt-2 text-right">
+                        <div className="my-4 flex justify-start">
                             <Link to="/recuperar-senha" className="text-sm font-medium text-white underline underline-offset-2 hover:text-white/80">
                                 Esqueceu sua senha?
                             </Link>
@@ -132,7 +139,7 @@ export function TelaLogin() {
                             type="submit"
                             disabled={loading}
                             ariaBusy={loading}
-                            className="mt-[1.35rem] w-full py-2 text-base font-semibold transition hover:brightness-95"
+                            className="w-full py-2 text-base font-semibold transition hover:brightness-95"
                         />
                     </form>
                 </section>

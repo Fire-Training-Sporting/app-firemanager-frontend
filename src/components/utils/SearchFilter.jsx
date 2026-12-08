@@ -45,34 +45,36 @@ export default function SearchFilter({ columns, onSearch, isLoading = false }) {
         ))}
       </select>
 
-      <input
-        type="text"
-        placeholder={`Pesquisar por ${searchField.toLowerCase()}...`}
-        value={searchValue}
-        onChange={(e) => setSearchValue(e.target.value)}
-        onKeyPress={handleKeyPress}
-        className="h-10 w-full min-w-0 border border-gray-300 rounded-md px-4 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 lg:w-70"
-      />
+      <div className="flex w-full min-w-0 items-center gap-2 lg:w-auto lg:gap-3">
+        <input
+          type="text"
+          placeholder={`Pesquisar por ${searchField.toLowerCase()}...`}
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
+          onKeyPress={handleKeyPress}
+          className="h-10 min-w-0 flex-1 border border-gray-300 rounded-md px-4 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 lg:w-70 lg:flex-none"
+        />
 
-      <button
-        onClick={handleSearch}
-        disabled={isLoading}
-        className="inline-flex h-10 items-center justify-center gap-1.5 w-full lg:w-auto bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
-      >
-        <img src={searchWhiteIcon} alt="" className="h-[18px] w-[18px] shrink-0 translate-y-px" />
-        {isLoading ? "Buscando..." : "Buscar"}
-      </button>
-
-      {searchValue && (
         <button
-          onClick={handleClear}
+          onClick={handleSearch}
           disabled={isLoading}
-          className="inline-flex h-10 items-center justify-center gap-1.5 w-full lg:w-auto bg-gray-400 hover:bg-gray-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
         >
-          <img src={deleteWhiteIcon} alt="" className="h-[18px] w-[18px] shrink-0 translate-y-px" />
-          Limpar
+          <img src={searchWhiteIcon} alt="" className="h-[18px] w-[18px] shrink-0 translate-y-px" />
+          {isLoading ? "Buscando..." : "Buscar"}
         </button>
-      )}
+
+        {searchValue && (
+          <button
+            onClick={handleClear}
+            disabled={isLoading}
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 bg-gray-400 hover:bg-gray-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white pl-3.5 pr-4 rounded-md text-sm font-semibold shadow-md transition-all duration-150"
+          >
+            <img src={deleteWhiteIcon} alt="" className="h-[18px] w-[18px] shrink-0 translate-y-px" />
+            Limpar
+          </button>
+        )}
+      </div>
     </div>
   );
 }
