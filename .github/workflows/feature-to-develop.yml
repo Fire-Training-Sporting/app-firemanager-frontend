@@ -30,6 +30,7 @@ jobs:
     name: Create PR to Develop
     needs: build
     runs-on: ubuntu-latest
+    if: success()
 
     permissions:
       pull-requests: write
@@ -38,25 +39,23 @@ jobs:
     steps:
       - name: Create Pull Request
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
           REVIEWERS: Gabriel-Pietro01 Luand-Assis Thaisgms thalitalourenco Vitor-Gomesz
         run: |
-          PR=$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq '.[0].number')
+          PR=$(gh pr list -R "$REPO" --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
           if [ -z "$PR" ]; then
-            gh pr create \
-              --base develop \
-              --head "$BRANCH" \
+            gh pr create -R "$REPO" --base develop --head "$BRANCH" \
               --title "Merge $BRANCH into develop" \
-              --body "PR automático da branch $BRANCH, criado após build bem-sucedido."
-            PR=$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq '.[0].number')
+              --body "PR criado automaticamente depois do build passar na branch $BRANCH."
+            PR=$(gh pr list -R "$REPO" --head "$BRANCH" --base develop --state open --json number -q '.[0].number')
           else
-            echo "PR #$PR já existe."
+            echo "PR #$PR ja aberto para $BRANCH"
           fi
 
-          # Adiciona cada reviewer separadamente: um login inválido ou o próprio autor
-          # gera só um aviso e não derruba a esteira.
+          # Adiciona cada reviewer separadamente: um login invalido ou o proprio autor
+          # gera so um aviso e nao derruba a esteira.
           for user in $REVIEWERS; do
-            gh pr edit "$PR" --add-reviewer "$user" || echo "::warning::Não foi possível adicionar $user como reviewer"
+            gh pr edit "$PR" -R "$REPO" --add-reviewer "$user" || echo "::warning::Nao foi possivel adicionar $user como reviewer"
           done
