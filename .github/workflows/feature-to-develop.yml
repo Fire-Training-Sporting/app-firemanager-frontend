@@ -34,23 +34,19 @@ jobs:
 
     permissions:
       pull-requests: write
-      contents: write
+      contents: read
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: develop
-          title: 'Merge ${{ github.ref_name }} into develop'
-          body: |
-            Auto-generated PR from feature branch ${{ github.ref_name }}
-            
-            Changes from: ${{ github.event.head_commit.message }}
-            
-            This PR was automatically created after successful build.
-          delete-branch: false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -n "$(gh pr list -R "$REPO" --head "$BRANCH" --base develop --state open --json number -q '.[].number')" ]; then
+            echo "PR ja aberto para $BRANCH"
+            exit 0
+          fi
+          gh pr create -R "$REPO" --base develop --head "$BRANCH" \
+            --title "Merge $BRANCH into develop" \
+            --body "PR criado automaticamente depois do build passar na branch $BRANCH."
