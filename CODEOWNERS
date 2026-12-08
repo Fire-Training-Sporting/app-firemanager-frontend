@@ -1,8 +1,8 @@
 # Code Owners
-# Define quem precisa aprovar mudanças em diferentes partes do código
+# Define quem pode aprovar mudanças em diferentes partes do código
 
-# Todos os arquivos - code owners
-* @gabrielramossptech @thalitalourenco
+# Todos os arquivos - todos os integrantes do time
+* @gabrielramossptech @thalitalourenco @Luand-Assis @Gabriel-Pietro01 @Thaisgms @Vitor-Gomesz
 
 # Opcional: você pode definir code owners por diretório ou tipo de arquivo
 # src/ @gabrielramossptech
