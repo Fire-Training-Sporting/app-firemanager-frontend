@@ -41,14 +41,22 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
+          REVIEWERS: Gabriel-Pietro01 Luand-Assis Thaisgms thalitalourenco Vitor-Gomesz
         run: |
-          EXISTING=$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq '.[0].number')
-          if [ -z "$EXISTING" ]; then
+          PR=$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq '.[0].number')
+          if [ -z "$PR" ]; then
             gh pr create \
               --base develop \
               --head "$BRANCH" \
               --title "Merge $BRANCH into develop" \
               --body "PR automático da branch $BRANCH, criado após build bem-sucedido."
+            PR=$(gh pr list --head "$BRANCH" --base develop --state open --json number --jq '.[0].number')
           else
-            echo "PR #$EXISTING já existe, nada a fazer."
+            echo "PR #$PR já existe."
           fi
+
+          # Adiciona cada reviewer separadamente: um login inválido ou o próprio autor
+          # gera só um aviso e não derruba a esteira.
+          for user in $REVIEWERS; do
+            gh pr edit "$PR" --add-reviewer "$user" || echo "::warning::Não foi possível adicionar $user como reviewer"
+          done
